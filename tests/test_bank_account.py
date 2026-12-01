@@ -118,7 +118,7 @@ def test_str_like_output():
 
     # Act
     s = account_str(acct)
-
+    
     # Assert
     assert "Leo" in s
     assert "30" in s

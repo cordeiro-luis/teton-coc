@@ -1,59 +1,92 @@
 # bank_account.py
 
 def create_account(name, opening_balance=0):
-    """
-    Return a new account represented as a dict:
-      {"name": name, "balance": int, "transactions": list}
-    If opening_balance != 0, record ("opening_balance", opening_balance).
-    Notice this is a TUPLE () rather than a LIST []. 
-    A tuple is just an immutable version of a list.
-    """
-    # TODO: validate name and opening_balance when appropriate
+
+    #
+    # Luis Cordeiro
+    # I implemented the non zero balance and transaction append
+    #
+
     acct = {
         "name": name,
         # store integer balance
-        "balance": 0,
+        "balance": opening_balance,
         # transaction list
         "transactions": [],
     }
+    
     if opening_balance != 0:
-        # TODO: apply opening balance and record transaction
-        raise NotImplementedError("TODO: apply opening_balance")
+        # record transaction
+        acct["transactions"].append(("opening_balance", opening_balance))
+    
     return acct
 
 def deposit(account, amount):
-    """
-    Add amount to account["balance"] and record ("deposit", amount).
-    - amount must be a positive integer; otherwise raise ValueError.
-    - modify account in-place and return True.
-    """
-    # TODO: implement deposit rules
-    raise NotImplementedError("TODO: implement deposit")
+
+    #
+    # Luis Cordeiro
+    # I implemented the amount validaton (needs to be positive)
+    # and the actual amount and transaction append to the account
+    #
+
+    if amount <= 0:
+        raise ValueError("Deposit amount must be positive")
+
+
+    account["balance"] += amount
+    account["transactions"].append(("deposit", amount))
+
 
 def withdraw(account, amount):
-    """
-    Subtract amount from account["balance"] and record ("withdraw", amount).
-    - amount must be a positive integer and <= balance; otherwise raise ValueError.
-    - modify account in-place and return True.
-    """
-    # TODO: implement withdraw
-    raise NotImplementedError("TODO: implement withdraw")
+    
+    #
+    # Luis Cordeiro
+    # I implemented the amount validaton (needs to be positive and
+    # less than or equal to balance). And the actual balance calculation
+    #
+    
+    if amount <= 0:
+        raise ValueError("Withdraw amount must be positive")
+    
+    if amount > account["balance"]:
+        raise ValueError("Insufficient funds for withdrawal")
+
+    account["balance"] -= amount
+    account["transactions"].append(("withdraw", amount))
+    
 
 def transfer(from_account, to_account, amount):
-    """
-    Transfer amount from from_account to to_account.
-    - both accounts must be valid account dicts (created by create_account)
-    - amount must be positive integer and <= from_account balance
-    - on success: mutate both accounts, record ("transfer_out", amount)
-      in from_account and ("transfer_in", amount) in to_account, then return True.
-    - on failure: raise ValueError without mutating accounts.
-    """
-    # TODO: implement transfer safely (validate before mutating)
-    raise NotImplementedError("TODO: implement transfer")
+
+    #
+    # Luis Cordeiro
+    # Do validations for both accounts and the amount,
+    # then transfer the amount
+    # 
+
+    if not isinstance(from_account, dict) or not isinstance(to_account, dict):
+        raise ValueError("Both accounts must be valid account dictionaries")
+
+    if amount <= 0:
+        raise ValueError("Transfer amount must be positive")
+
+    if amount > from_account["balance"]:
+        raise ValueError("Insufficient funds for transfer")
+
+
+    # validations done, let's transfer the amounts
+    from_account["balance"] -= amount
+    to_account["balance"] += amount
+    from_account["transactions"].append(("transfer_out", amount))
+    to_account["transactions"].append(("transfer_in", amount))
+
+    return True # transfer successful
+
 
 def account_str(account):
-    """
-    Return a readable single-line summary like "Alice: 100"
-    """
-    # TODO: create and return the string
-    raise NotImplementedError("TODO: implement account_str")
+  
+    #
+    # Luis Cordeiro
+    # Create a string out of a dictionary.
+    # 
+
+    return str(account)
